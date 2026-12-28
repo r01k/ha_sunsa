@@ -138,6 +138,10 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors=errors,
             )
 
-        self.hass.config_entries.async_update_entry(self._reauth_entry, data=user_input)
+        self.hass.config_entries.async_update_entry(
+            self._reauth_entry,
+            # The form does not ask for the email, so keep the saved one
+            data={**self._reauth_entry.data, **user_input}
+        )
         await self.hass.config_entries.async_reload(self._reauth_entry.entry_id)
         return self.async_abort(reason="reauth_successful")

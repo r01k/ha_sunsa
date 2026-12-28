@@ -1,11 +1,12 @@
 {
   "domain": "sunsa",
   "name": "Sunsa",
-  "integration_type": "hub",
-  "version": "1.0.1",
+  "codeowners": ["@r01k"],
   "config_flow": true,
   "documentation": "https://github.com/r01k/ha_sunsa",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/r01k/ha_sunsa/issues",
   "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@1593e61dbb5c62098c43b15d767f9edcc5a8a53c"],
-  "codeowners": ["@r01k"],
-  "iot_class": "cloud_polling"
+  "version": "1.0.1"
 }

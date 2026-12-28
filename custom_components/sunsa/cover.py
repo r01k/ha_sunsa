@@ -163,14 +163,15 @@ class SunsaCover(SunsaEntity, CoverEntity):
 
     async def _async_update_cover(self, position: int) -> None:
         """Set the cover to the new position."""
+        device_name = self.device[CONF_NAME]
         LOGGER.debug(
             "Moving cover %s to position %s",
-            self.device_info[CONF_NAME],
+            device_name,
             position
         )
         try:
             await self.coordinator.sunsa.update_device(self._sunsa_device_id, position)
-        except PysunsaError:
+        except (PysunsaError, TimeoutError) as error:
             raise HomeAssistantError(
-                f"Unable to reposition {self.name}"
-            )
+                f"Unable to reposition {device_name}"
+            ) from error
