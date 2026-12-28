@@ -5,7 +5,7 @@
   "version": "1.0.1",
   "config_flow": true,
   "documentation": "https://github.com/r01k/ha_sunsa",
-  "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@c44a5ce690e559bf11416cc8de479616cd6a9462"],
+  "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@1593e61dbb5c62098c43b15d767f9edcc5a8a53c"],
   "codeowners": ["@r01k"],
   "iot_class": "cloud_polling"
 }
