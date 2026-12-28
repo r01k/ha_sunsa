@@ -2,7 +2,7 @@
     "name": "Sunsa",
     "domains": ["device"],
     "render_readme": true,
-    "homeassistant": "2024.2.5",
+    "homeassistant": "2025.12.0",
     "hacs": "1.34.0",
     "zip_release": true,
     "filename": "sunsa.zip"
