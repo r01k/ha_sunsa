@@ -21,7 +21,7 @@ from homeassistant.const import (
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .const import DOMAIN, LOGGER, USER_ID
+from .const import CONF_TILT_OFFERED, DOMAIN, LOGGER, USER_ID
 
 
 class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -85,7 +85,9 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
                 return self.async_create_entry(
                     title=user_input[CONF_EMAIL].lower(),
-                    data=user_input
+                    data=user_input,
+                    # Only installations from before the tilt covers get the repair
+                    options={CONF_TILT_OFFERED: True}
                 )
 
         return self.async_show_form(
