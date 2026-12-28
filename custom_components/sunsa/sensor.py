@@ -19,7 +19,7 @@ from homeassistant.const import (
     UnitOfTemperature, EntityCategory, CONF_NAME, PERCENTAGE, ATTR_TEMPERATURE,
     ATTR_BATTERY_LEVEL
 )
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
@@ -105,17 +105,14 @@ class SunsaSensor(SunsaEntity, SensorEntity):
         )
         self.entity_description = sensor_description
 
-    @callback
-    def _handle_coordinator_update(self) -> None:
-        """Handle updated data from the coordinator."""
-        if self.device is not None:
-            data = self.device.get(self.entity_description.key)
+    @property
+    def native_value(self) -> StateType:
+        """Return the value from the last fetched data, if the device reports it."""
+        if self.device is None:
+            return None
 
-            if self.entity_description.state_fn is not None:
-                value = self.entity_description.state_fn(data)
-            else:
-                value = data
+        data = self.device.get(self.entity_description.key)
+        if data is None or self.entity_description.state_fn is None:
+            return data
 
-            self._attr_native_value = value
-
-        self.async_write_ha_state()
+        return self.entity_description.state_fn(data)
