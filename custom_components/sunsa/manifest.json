@@ -9,6 +9,6 @@
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/r01k/ha_sunsa/issues",
-  "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@295d40c26e0763b824081d3cf60f964dc08e4fc4"],
+  "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@3cb5ad46fd0d185153ed63ed1266d73dd89e85d2"],
   "version": "1.0.1"
 }
