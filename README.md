@@ -34,7 +34,7 @@ right or down, 50 is open and 100 is closed left or up.
 It is disabled by default. Your actions keep using the usual cover until you change them to
 the corresponding `tilt` variant.
 
-#### ⚠ Before you enable the tilt cover
+#### ⚠️ Before you enable the tilt cover
 - Google Assistant and Assist don't support tilt actions, so hide the tilt cover from them,
   under Voice assistants in its settings.
 - If an existing action uses a position number, convert it with
