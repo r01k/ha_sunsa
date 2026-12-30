@@ -38,8 +38,8 @@ With tilt enabled:
 - Keep the position cover enabled too. Google Assistant and Assist can't open or close a
   tilt cover.
 - Dashboards and voice assistants that add covers automatically may show both covers.
-- For an area or a label, tilt actions also move your blinds, and opened or closed
-  triggers run once for each cover.
+- For an area, a device or a label, tilt actions also move your blinds, and opened or
+  closed triggers run once for each cover.
 - Vertical blinds are still drawn with horizontal slats.
 - If you go back to 1.0.1, the tilt cover stops working.
 
