@@ -30,25 +30,24 @@ From version 1.1.0, and on Home Assistant 2026.12 or later, each wand also has a
 cover that uses the tilt actions. Tilt 0 is closed right or down, 50 is open and 100 is
 closed left or up.
 
-The tilt cover is disabled by default. To enable it, open the device of the wand in
-`Settings > Devices & services > Sunsa`. If you update from an older version, a repair in
-`Settings > Repairs` asks you once whether to enable the tilt covers or keep only the
-position covers.
+Tilt is optional and disabled by default. To enable it, open the device of the wand in
+`Settings > Devices & services > Sunsa`.
 
-> [!IMPORTANT]
-> **Read this before you enable tilt: nothing switches to tilt by itself.** Your automations, scripts, scenes, dashboards and voice assistants keep using the position cover. To use tilt, you have to [change each of them yourself](#moving-an-automation-to-tilt).
->
-> - Keep the position covers enabled. Google Assistant and Assist can't open or close a
->   tilt cover.
-> - Each blind gets a second cover. Dashboards and voice assistants that add covers
->   automatically may show both.
-> - Triggers for blinds that opened or closed in an area, on a device or with a label run
->   twice, once for each cover.
-> - Tilt actions on an area, a label or all covers now move your blinds.
-> - Vertical blinds are still drawn with horizontal slats.
-> - If you go back to 1.0.1, the tilt covers stop working.
+With tilt enabled:
+
+- Keep the position cover enabled too. Google Assistant and Assist can't open or close a
+  tilt cover.
+- Dashboards and voice assistants that add covers automatically may show both covers.
+- For an area or a label, tilt actions also move your blinds, and opened or closed
+  triggers run once for each cover.
+- Vertical blinds are still drawn with horizontal slats.
+- If you go back to 1.0.1, the tilt cover stops working.
 
 #### Moving an automation to tilt
+**This is only for upgrades from a version before 1.1.0.** A repair in `Settings > Repairs`
+asks you once whether to enable tilt. Your automations, scenes and dashboards keep using
+position until you change them yourself.
+
 In each automation, script or dashboard button, pick the tilt cover instead of the position
 cover, and change the action:
 
