@@ -26,29 +26,29 @@ closed right or down.
 Sunsa moves in steps of 10, so it can round the position you ask for.
 
 ### Tilt cover
-From version 1.1.0, and on Home Assistant 2026.12 or later, each wand also has a second
-cover that uses the [tilt actions](https://www.home-assistant.io/integrations/cover/). Tilt 0
-is closed right or down, 50 is open and 100 is closed left or up.
+From version 1.1.0, each blind also has a second cover that supports the
+[tilt actions](https://www.home-assistant.io/integrations/cover/) of Home Assistant and can
+close the blind in both directions. It needs Home Assistant 2026.12 or later. Tilt 0 is closed
+right or down, 50 is open and 100 is closed left or up.
 
-Both covers have the name of the blind. The id of the tilt cover ends in `_tilt`, such as
+It is disabled by default. Your actions keep using the usual cover until you change them to
+the corresponding `tilt` variant.
+
+#### ⚠ Before you enable the tilt cover
+- Google Assistant and Assist don't support tilt actions, so hide the tilt cover from them,
+  under Voice assistants in its settings.
+- If an existing action uses a position number, convert it with
+  [the table below](#moving-an-automation-to-tilt).
+- If you go back to version 1.0.1 of the integration, the tilt cover stops working.
+
+#### Enable the tilt cover
+Go to `Settings > Devices & services > Sunsa`, select the blind, then unhide disabled
+entities under Controls, and enable the tilt cover. Its ID ends in `_tilt`, such as
 `cover.loft_tilt`.
 
-Tilt is optional and disabled by default. To enable it, open the device of the wand in
-`Settings > Devices & services > Sunsa`.
-
-With tilt enabled:
-
-- Google Assistant and Assist don't support tilt actions.
-- Turn off voice assistants for the tilt cover, in its settings. It has the same name as the
-  position cover, so otherwise voice commands for that blind stop working.
-- If you go back to 1.0.1, the tilt cover stops working.
-
 #### Moving an automation to tilt
-**This is only for upgrades from a version before 1.1.0.** Your automations, scenes and
-dashboards keep using position until you change them yourself. Enable the tilt cover first.
-
-In each automation, script or dashboard button, pick the tilt cover instead of the position
-cover, and change the action:
+Enable the tilt cover first. Then, in each automation, script or dashboard button, pick the
+tilt cover instead of the usual cover, and change the action:
 
 | Instead of | Use |
 | --- | --- |
