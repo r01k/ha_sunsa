@@ -1,8 +1,10 @@
 {
   "domain": "sunsa",
   "name": "Sunsa",
+  "after_dependencies": ["automation", "script"],
   "codeowners": ["@r01k"],
   "config_flow": true,
+  "dependencies": ["repairs"],
   "documentation": "https://github.com/r01k/ha_sunsa",
   "integration_type": "hub",
   "iot_class": "cloud_polling",

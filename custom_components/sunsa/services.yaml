@@ -5,6 +5,8 @@ set_absolute_position:
     entity:
       integration: sunsa
       device_class: blind
+      supported_features:
+        - cover.CoverEntityFeature.SET_POSITION
   fields:
     position:
       name: Position

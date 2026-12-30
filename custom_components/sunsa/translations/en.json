@@ -68,5 +68,29 @@
         }
       }
     }
+  },
+  "issues": {
+    "tilt_covers": {
+      "title": "Sunsa now supports tilt",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Sunsa now supports tilt",
+            "description": "Each wand of `{account}` can now have a second cover that uses the tilt actions. It closes the blind in both directions: tilt 0 is closed right or down, 50 is open and 100 is closed left or up.\n\n**Enable tilt** adds the tilt covers next to your current ones. Actions, automations and scenes that use your current covers keep working.\n\n**Keep position** changes nothing. You can still enable a tilt cover later on the page of its device.",
+            "menu_options": {
+              "enable_tilt": "Enable tilt",
+              "keep_position": "Keep position"
+            }
+          },
+          "enable_tilt": {
+            "title": "Enable the tilt covers",
+            "description": "The tilt covers appear about 30 seconds after you submit.\n\n**What to expect**\n- Keep the position covers enabled. Google Assistant and Assist can't open or close a tilt cover.\n- Each blind then has two covers. Dashboards and voice assistants that add covers automatically may show both.\n- Triggers for blinds that opened or closed in an area, on a device or with a label run once for each cover.\n\n**Moving an automation or script to tilt**\n\nUse the tilt cover and replace:\n- `cover.open_cover` with `cover.open_cover_tilt`\n- `cover.close_cover` with `cover.close_cover_tilt`\n- `cover.toggle` with `cover.toggle_cover_tilt`\n- `cover.set_cover_position` with `cover.set_cover_tilt_position`, and `position` with `tilt_position`\n\nThe tilt that matches a position:\n\n{covers}\n\n**What uses the position covers now**\n\nAutomations and scripts found: {user_count}. Scenes and dashboards are not included, and neither is anything that uses an area, a label, a group or a template.\n\n{users}"
+          }
+        },
+        "abort": {
+          "not_loaded": "Sunsa is not running right now. Try again once its covers are available."
+        }
+      }
+    }
   }
 }
