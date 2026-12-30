@@ -27,20 +27,15 @@ Sunsa moves in steps of 10, so it can round the position you ask for.
 
 ### Tilt cover
 From version 1.1.0, and on Home Assistant 2026.12 or later, each wand also has a second
-cover that uses the tilt actions. Tilt 0 is closed right or down, 50 is open and 100 is
-closed left or up.
+cover that uses the [tilt actions](https://www.home-assistant.io/integrations/cover/). Tilt 0
+is closed right or down, 50 is open and 100 is closed left or up.
 
 Tilt is optional and disabled by default. To enable it, open the device of the wand in
 `Settings > Devices & services > Sunsa`.
 
 With tilt enabled:
 
-- Keep the position cover enabled too. Google Assistant and Assist can't open or close a
-  tilt cover.
-- Dashboards and voice assistants that add covers automatically may show both covers.
-- For an area, a device or a label, tilt actions also move your blinds, and opened or
-  closed triggers run once for each cover.
-- Vertical blinds are still drawn with horizontal slats.
+- Google Assistant and Assist don't support tilt actions.
 - If you go back to 1.0.1, the tilt cover stops working.
 
 #### Moving an automation to tilt
