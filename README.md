@@ -36,11 +36,7 @@ The tilt cover is disabled by default. To enable it, open the device of the wand
 position covers.
 
 > [!IMPORTANT]
-> **Read this before you enable tilt**
->
-> **Nothing switches to tilt by itself.** Your automations, scripts, scenes, dashboards and
-> voice assistants keep using the position cover. To use tilt, you have to
-> [change each of them yourself](#moving-an-automation-to-tilt).
+> **Read this before you enable tilt: nothing switches to tilt by itself.** Your automations, scripts, scenes, dashboards and voice assistants keep using the position cover. To use tilt, you have to [change each of them yourself](#moving-an-automation-to-tilt).
 >
 > - Keep the position covers enabled. Google Assistant and Assist can't open or close a
 >   tilt cover.
