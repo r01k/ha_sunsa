@@ -44,9 +44,8 @@ With tilt enabled:
 - If you go back to 1.0.1, the tilt cover stops working.
 
 #### Moving an automation to tilt
-**This is only for upgrades from a version before 1.1.0.** A repair in `Settings > Repairs`
-asks you once whether to enable tilt. Your automations, scenes and dashboards keep using
-position until you change them yourself.
+**This is only for upgrades from a version before 1.1.0.** Your automations, scenes and
+dashboards keep using position until you change them yourself. Enable the tilt cover first.
 
 In each automation, script or dashboard button, pick the tilt cover instead of the position
 cover, and change the action:
