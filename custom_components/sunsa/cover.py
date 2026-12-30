@@ -195,7 +195,6 @@ class SunsaTiltCover(SunsaCover):
     activating a scene that was saved with a partial position and no tilt.
     """
 
-    _attr_name = "Tilt"
     _attr_entity_registry_enabled_default = False
     _attr_supported_features = (
         CoverEntityFeature.OPEN_TILT
@@ -215,6 +214,16 @@ class SunsaTiltCover(SunsaCover):
         """Initialize the tilt cover entity."""
         super().__init__(coordinator, sunsa_device_id)
         self._attr_unique_id += f"-{TILT_KEY}"
+
+    @property
+    def suggested_object_id(self) -> str:
+        """
+        Return the ending of the entity id, such as cover.loft_tilt.
+
+        The cover has the name of the blind, like the position cover, so Home Assistant
+        would otherwise number the id, such as cover.loft_2.
+        """
+        return TILT_KEY
 
     @staticmethod
     def is_supported() -> bool:

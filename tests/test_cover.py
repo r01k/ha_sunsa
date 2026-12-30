@@ -83,3 +83,10 @@ def test_disconnected_wand_is_unavailable(coordinator, device):
     device["isConnected"] = False
 
     assert not cover.available
+
+
+def test_tilt_cover_has_the_blind_name_and_a_tilt_entity_id(coordinator):
+    cover = SunsaTiltCover(coordinator, DEVICE_ID)
+
+    assert cover.name is None
+    assert cover.suggested_object_id == "tilt"

@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/r01k/ha_sunsa/issues",
   "requirements": ["pysunsa @ git+https://github.com/r01k/Pysunsa@3cb5ad46fd0d185153ed63ed1266d73dd89e85d2"],
-  "version": "1.1.0-alpha.3"
+  "version": "1.1.0-alpha.4"
 }
