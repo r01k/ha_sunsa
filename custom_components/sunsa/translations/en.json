@@ -76,7 +76,7 @@
         "step": {
           "init": {
             "title": "Sunsa now supports tilt",
-            "description": "Each wand of `{account}` can now have a second cover that uses the tilt actions. It closes the blind in both directions: tilt 0 is closed right or down, 50 is open and 100 is closed left or up.\n\n**Enable tilt** adds the tilt covers next to your current ones. Actions, automations and scenes that use your current covers keep working.\n\n**Keep position** changes nothing. You can still enable a tilt cover later on the page of its device.",
+            "description": "Each wand of `{account}` can now have a second cover that uses the tilt actions. It closes the blind in both directions: tilt 0 is closed right or down, 50 is open and 100 is closed left or up.\n\n**Enable tilt** adds the tilt covers next to your current ones. Actions, automations and scenes that use your current covers keep working.\n\n**Nothing switches to tilt by itself.** Your automations, scripts, scenes, dashboards and voice assistants keep using the position covers. To use tilt, you have to change each of them yourself.\n\n**Keep position** changes nothing. You can still enable a tilt cover later on the page of its device.",
             "menu_options": {
               "enable_tilt": "Enable tilt",
               "keep_position": "Keep position"

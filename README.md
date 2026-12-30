@@ -35,13 +35,45 @@ The tilt cover is disabled by default. To enable it, open the device of the wand
 `Settings > Repairs` asks you once whether to enable the tilt covers or keep only the
 position covers.
 
-Keep the position covers enabled:
-- Google Assistant and Assist can't open or close a tilt cover.
-- Actions, automations and scenes that use the position covers keep working with them.
+> [!IMPORTANT]
+> **Read this before you enable tilt**
+>
+> **Nothing switches to tilt by itself.** Your automations, scripts, scenes, dashboards and
+> voice assistants keep using the position cover. To use tilt, you have to
+> [change each of them yourself](#moving-an-automation-to-tilt).
+>
+> - Keep the position covers enabled. Google Assistant and Assist can't open or close a
+>   tilt cover.
+> - Each blind gets a second cover. Dashboards and voice assistants that add covers
+>   automatically may show both.
+> - Triggers for blinds that opened or closed in an area, on a device or with a label run
+>   twice, once for each cover.
+> - Tilt actions on an area, a label or all covers now move your blinds.
+> - Vertical blinds are still drawn with horizontal slats.
+> - If you go back to 1.0.1, the tilt covers stop working.
 
-With both enabled, each blind has two covers. Dashboards and voice assistants that add
-covers automatically may show both, and triggers for an area, a device or a label run once
-for each of them.
+#### Moving an automation to tilt
+In each automation, script or dashboard button, pick the tilt cover instead of the position
+cover, and change the action:
+
+| Instead of | Use |
+| --- | --- |
+| `cover.open_cover` | `cover.open_cover_tilt` |
+| `cover.close_cover` | `cover.close_cover_tilt` |
+| `cover.toggle` | `cover.toggle_cover_tilt` |
+| `cover.set_cover_position` with `position` | `cover.set_cover_tilt_position` with `tilt_position` |
+| `sunsa.set_absolute_position` | `cover.set_cover_tilt_position` |
+
+The numbers change too:
+
+| Before | `tilt_position` |
+| --- | --- |
+| `position`, on a wand that closes right or down | position / 2 |
+| `position`, on a wand that closes left or up | 100 - position / 2 |
+| `sunsa.set_absolute_position` value | (100 - value) / 2 |
+
+Triggers and conditions that read `current_position` must read `current_tilt_position`.
+Scenes have to be saved again with the tilt cover.
 
 
 ## Prerequisites
