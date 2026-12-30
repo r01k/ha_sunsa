@@ -114,3 +114,11 @@ logger:
 ```
 
 Enjoy!
+
+## Development
+To run the tests, which need neither a running Home Assistant nor a Sunsa account:
+
+```
+pip install -r requirements_test.txt
+pytest
+```
