@@ -4,6 +4,7 @@
 Monitor and control your Sunsa blinds wands from Home Assistant.
 
 - Control the position of the blinds.
+- Tilt the blinds closed in either direction (optional).
 - Monitor the wands battery level.
 - Monitor other wand sensors.
 - See wands diagnostic info.
@@ -14,46 +15,74 @@ cloud API. All the wands in your Sunsa account will be added to Home Assistant a
 entities of type blind.
 
 
+## Covers and actions
+Each wand has a cover where position 100 is open and 0 is closed in the default closing
+direction of the wand.
+
+To close a blind in either direction from that cover, use the
+`sunsa.set_absolute_position` action: 0 is open, -100 is closed left or up, and 100 is
+closed right or down.
+
+Sunsa moves in steps of 10, so it can round the position you ask for.
+
+### Tilt cover
+From version 1.1.0, and on Home Assistant 2026.12 or later, each wand also has a second
+cover that uses the tilt actions. Tilt 0 is closed right or down, 50 is open and 100 is
+closed left or up.
+
+The tilt cover is disabled by default. To enable it, open the device of the wand in
+`Settings > Devices & services > Sunsa`. If you update from an older version, a repair in
+`Settings > Repairs` asks you once whether to enable the tilt covers or keep only the
+position covers.
+
+Keep the position covers enabled:
+- Google Assistant and Assist can't open or close a tilt cover.
+- Actions, automations and scenes that use the position covers keep working with them.
+
+With both enabled, each blind has two covers. Dashboards and voice assistants that add
+covers automatically may show both, and triggers for an area, a device or a label run once
+for each of them.
+
+
 ## Prerequisites
+Version 1.1.0 and later need Home Assistant 2025.12 or later.
+
 In order to use the integration, activate the Sunsa cloud API for your account:
-1. Inside the Sunsa app, go to `Setttings` > `API Settings`  and turn on the toggle.
+1. Inside the Sunsa app, go to `Settings` > `API Settings` and turn on the toggle.
 2. Take note of the  `API Key` and `User ID`.
 
 
 ## Installation
-### HACS
-The recommended method to install this integration is through the
-[Home Assistant Community Store (HACS)](https://hacs.xyz/). Once HACS is setup, you can
-[automatically add the Sunsa integration repository](https://my.home-assistant.io/redirect/hacs_repository/?owner=r01k&repository=ha_sunsa&category=integration) 
-to HACS, then continue on step 4 below after restarting Home Assistant.
+### Marketplace (HACS)
+The recommended method to install this integration is through the Marketplace, which is
+built into Home Assistant 2026.11 and later. On older versions, set up the
+[Home Assistant Community Store (HACS)](https://hacs.xyz/) first.
 
-Or to add the integration to HACS manually:
-
-1. Inside HACS, go to `Integrations` > Click the three-dot overflow menu `⋮` on the upper 
-right and click `Custom repositories`.
-2. In the `Custom repositories` dialog add the repository URL 
-`https://github.com/r01k/ha_sunsa`. For `Category` select `Integration`.
-3. Click `ADD`. The integration `Sunsa` will be loaded in HACS.
-4. Click on the integration and then `DOWNLOAD`. Select the latest version. Do not select
-`master`.
-4. Do a full restart of Home Assistant.
-5. Go to `Settings > Devices and services > Integrations` and add `Sunsa` following the 
-`ADD INTEGRATION` wizard. You'll need three pieces of information:
+1. Add the Sunsa repository. The quickest way is
+[this link](https://my.home-assistant.io/redirect/hacs_repository/?owner=r01k&repository=ha_sunsa&category=integration).
+Or add it manually:
+	- Marketplace: click `Add from link`, enter `https://github.com/r01k/ha_sunsa` and
+   click `Add`. It asks you to connect GitHub if you have not done so.
+	- HACS: open the three-dot menu `⋮`, click `Custom repositories`, enter the same
+   address, select the category `Integration` and click `Add`.
+2. Open `Sunsa` and install the latest version (`Download` in HACS). Do not select `master`.
+3. Restart Home Assistant.
+4. Go to `Settings > Devices & services`, click `Add integration` and select `Sunsa`.
+You'll need three pieces of information:
 	- Your Sunsa account email. (This is only used in the integration to group the devices
    and not for authentication).
 	- Your Sunsa API User ID. See [Prerequisites](#prerequisites).
 	- Your Sunsa API Key. See [Prerequisites](#prerequisites).
 
-### Manual Installation (without HACS)
-Alternatively, you can install the integration manually (advanced). You don't need HACS to
-do this but then managing 
-integration updates must be done manually too.
+### Manual Installation
+Alternatively, you can install the integration manually (advanced). You don't need the Marketplace
+or HACS to do this but then managing integration updates must be done manually too.
 1. Download the `sunsa.zip` archive from the [latest release](https://github.com/r01k/ha_sunsa/releases/latest).
    (You may have to expand `Assets` at the bottom of the release section).
 2. Unpack the zip contents inside the `config/custom_components` folder in your Home Assistant 
 system. You should end up with a `config/custom_components/sunsa` folder.
 3. Do a full restart of Home Assistant.
-4. Continue above on step 6 under [HACS](#hacs).
+4. Continue with step 4 under [Marketplace (HACS)](#marketplace-hacs).
 
 ## FAQ
 - *The blinds close the wrong way.*
@@ -67,10 +96,10 @@ system. You should end up with a `config/custom_components/sunsa` folder.
   If wands were removed from your Sunsa account, they'll be marked `unavailable` in Home 
   Assistant and you can delete them manually.
 
-- *There is a delay for the wands to move and for Home Assistant to update the status.*
+- *Home Assistant does not show a change made in the Sunsa app at once.*
 
-  This is expected as per the polling interval of 20 seconds recommended by Sunsa. All 
-  cloud-polling integrations present some delay.
+  This is expected as per the polling interval of 20 seconds recommended by Sunsa. Moves
+  made from Home Assistant show right away, although the wand may still be moving.
 
 ## Troubleshooting
 This integration was developed and tested with several wands of model SUNSA SW1. Correct 
