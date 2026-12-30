@@ -17,7 +17,15 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import LOGGER, UPDATE_INTERVAL, UPDATE_TIMEOUT, DOMAIN, IDDEVICE, USER_ID
+from .const import (
+    ATTR_POSITION,
+    DOMAIN,
+    IDDEVICE,
+    LOGGER,
+    UPDATE_INTERVAL,
+    UPDATE_TIMEOUT,
+    USER_ID,
+)
 
 
 class SunsaDataUpdateCoordinator(DataUpdateCoordinator):
@@ -36,9 +44,22 @@ class SunsaDataUpdateCoordinator(DataUpdateCoordinator):
             entry.data[USER_ID],
             entry.data[CONF_API_KEY]
         )
+        # Positions accepted since the last fetch started, by device id
+        self._accepted_positions: dict[int, int] = {}
+
+    async def async_move(self, sunsa_device_id: int, position: int) -> None:
+        """Move a blind and show the position that Sunsa accepted without waiting."""
+        accepted = await self.sunsa.update_device(sunsa_device_id, position)
+        if accepted is None:
+            return
+        self._accepted_positions[sunsa_device_id] = accepted
+        if sunsa_device_id in self.data:
+            self.data[sunsa_device_id][ATTR_POSITION] = accepted
+        self.async_update_listeners()
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Fetch devices data from Sunsa."""
+        self._accepted_positions.clear()
         try:
             async with asyncio.timeout(UPDATE_TIMEOUT):
                 devices = await self.sunsa.get_devices()
@@ -48,4 +69,9 @@ class SunsaDataUpdateCoordinator(DataUpdateCoordinator):
             raise UpdateFailed(error) from error
 
         # Updated info for all devices
-        return {dev[IDDEVICE]: dev for dev in devices}
+        data = {dev[IDDEVICE]: dev for dev in devices}
+        # A move during the fetch is newer than the position that was fetched
+        for sunsa_device_id, position in self._accepted_positions.items():
+            if sunsa_device_id in data:
+                data[sunsa_device_id][ATTR_POSITION] = position
+        return data

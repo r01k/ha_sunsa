@@ -179,7 +179,7 @@ class SunsaCover(SunsaEntity, CoverEntity):
             position
         )
         try:
-            await self.coordinator.sunsa.update_device(self._sunsa_device_id, position)
+            await self.coordinator.async_move(self._sunsa_device_id, position)
         except (PysunsaError, TimeoutError) as error:
             raise HomeAssistantError(
                 f"Unable to reposition {device_name}"
