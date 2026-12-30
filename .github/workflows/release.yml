@@ -1,0 +1,52 @@
+# Publishes a release when a version tag is pushed.
+#
+# Before pushing the tag vX.Y.Z:
+#   - set "version" in manifest.json to X.Y.Z
+#   - write the notes in .github/release-notes/vX.Y.Z.md
+#
+# A tag with a suffix, such as v1.2.0-alpha.1 or v1.2.0-beta.1, becomes a pre-release.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version and the notes
+        run: |
+          version=$(jq -r .version custom_components/sunsa/manifest.json)
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::manifest.json says $version but the tag is $TAG"
+            exit 1
+          fi
+          if [ ! -s ".github/release-notes/$TAG.md" ]; then
+            echo "::error::.github/release-notes/$TAG.md is missing or empty"
+            exit 1
+          fi
+
+      - name: Build sunsa.zip
+        run: git archive --format=zip -o sunsa.zip HEAD:custom_components/sunsa
+
+      - name: Publish
+        run: |
+          options=()
+          if [[ "$TAG" == *-* ]]; then
+            options+=(--prerelease)
+          fi
+          gh release create "$TAG" sunsa.zip \
+            --verify-tag \
+            --title "$TAG" \
+            --notes-file ".github/release-notes/$TAG.md" \
+            "${options[@]}"
